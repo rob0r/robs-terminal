@@ -1,0 +1,13 @@
+---
+- name: Install zsh
+  community.general.pacman:
+    name: zsh
+    state: present
+  become: true
+
+- name: Ensure zsh is the default shell for invoking user
+  ansible.builtin.user:
+    name: "{{ ansible_facts['env']['SUDO_USER'] | default(ansible_facts['env']['USER']) }}"
+    shell: /bin/zsh
+  become: true
+  when: ansible_facts.user_shell != "/bin/zsh"

@@ -99,6 +99,25 @@ bindkey "^[[1;5D" backward-word     # ctrl + left
 # bindkey word deletion
 bindkey "^H" backward-kill-word     # ctrl + backspace (delete word backward)
 bindkey "^[[3;5~" kill-word         # ctrl + delete (delete word forward)
+
+{% elif ansible_facts['os_family'] == 'Archlinux' %}
+#
+# Archlinux specific settings
+#
+alias ls='ls --color=auto'
+
+# rebuild completion system .zcompdump cache if missing or older than 1 day
+# Arch does not run compinit from the /etc/zsh/zshrc file, so we do it here
+# uses zsh builtins (glob qualifier, EPOCHSECONDS) to avoid forking subprocesses
+autoload -U compinit
+if [[ -f ~/.zcompdump(#qN.mh-24) ]]; then
+  compinit -i -C
+else
+  compinit -i
+fi
+
+# bindkey word deletion
+bindkey "^H" backward-kill-word     # ctrl + backspace (delete word backward)
 {% endif %}
 
 # initialise mise completions
