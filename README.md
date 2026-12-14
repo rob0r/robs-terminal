@@ -7,6 +7,7 @@ I'm using and testing this on
  - Ubuntu 26.04 headless via SSH
  - Windows 11 / WSL2 Ubuntu 26.04 - Windows Terminal
  - MacOS 15 - iTerm2
+ - CachyOS (Arch Linux) - Alacritty
 
 ----------
 ## Setup
@@ -31,6 +32,12 @@ Ensure a font from https://www.nerdfonts.com/font-downloads is used for your ter
     git clone https://github.com/rob0r/robs-terminal.git
     cd robs-terminal
     ansible-playbook robsenv.yaml
+
+### CachyOS (Arch Linux)
+    sudo pacman -Syu ansible
+    git clone https://github.com/rob0r/robs-terminal.git
+    cd robs-terminal
+    ansible-playbook robsenv.yaml --ask-become-pass
 
 ----------
 ### Style
