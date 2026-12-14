@@ -1,0 +1,21 @@
+---
+- name: Install dependencies
+  community.general.pacman:
+    name:
+      - base-devel
+      - openssl
+      - zlib
+      - bzip2
+      - readline
+      - sqlite
+      - wget
+      - curl
+      - llvm
+      - ncurses
+      - xz
+      - tk
+      - libxml2
+      - xmlsec
+      - libffi
+    state: present
+  become: true
