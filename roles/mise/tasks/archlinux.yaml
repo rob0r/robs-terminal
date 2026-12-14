@@ -1,0 +1,6 @@
+---
+- name: Install mise
+  community.general.pacman:
+    name: mise
+    state: present
+  become: true

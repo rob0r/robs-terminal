@@ -3,6 +3,10 @@
   ansible.builtin.include_tasks: ubuntu.yaml
   when: ansible_facts['distribution'] == 'Ubuntu'
 
+- name: Run archlinux specific tasks
+  ansible.builtin.include_tasks: archlinux.yaml
+  when: ansible_facts['os_family'] == 'Archlinux'
+
 - name: Run macos specific tasks
   ansible.builtin.include_tasks: macos.yaml
   when: ansible_facts['distribution'] == 'MacOSX'
